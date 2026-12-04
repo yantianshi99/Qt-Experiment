@@ -2,8 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QLabel>
-#include <QCloseEvent>
+#include <QSqlTableModel>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -17,45 +16,19 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
-protected:
-    void closeEvent(QCloseEvent *event) override;
-
 private slots:
-    // 文件操作
-    void on_actionNew_triggered();
-    void on_actionOpen_triggered();
-    void on_actionSave_triggered();
-    void on_actionSaveAs_triggered();
-    void on_actionExit_triggered();
-
-    // 格式操作
-    void on_actionFont_triggered();
-    void on_actionFontColor_triggered();
-    void on_actionEditorBgColor_triggered();
-
-    // 查找替换
-    void on_actionFind_triggered();
-    void on_actionReplace_triggered();
-
-    // 界面显示与帮助
-    void on_actionLineNumber_toggled(bool checked);
-    void on_actionAbout_triggered();
-
-    // 自定义状态更新
-    void updateStatusBar();
-    void onTextChanged();
-    void setEditActions(bool available);
+    void on_btn_login_clicked();        // 登录
+    void on_btn_register_clicked();     // 注册
+    void on_btn_patient_clicked();      // 进患者管理
+    void on_btn_logout_home_clicked();  // 回登录页
+    void on_btn_back_patient_clicked(); // 患者页回主页
+    void on_btn_search_clicked();       // 查询
+    void on_btn_add_clicked();          // 添加
+    void on_btn_delete_clicked();       // 删除
+    void on_btn_save_clicked();         // 保存修改
 
 private:
     Ui::MainWindow *ui;
-    QString m_currentFilePath;
-
-    QLabel *m_labelLength;
-    QLabel *m_labelLines;
-    QLabel *m_labelPos;
-
-    bool maybeSave();
-    void saveToFile(const QString &fileName);
+    QSqlTableModel *patientModel;       // 数据库表格模型
 };
-
 #endif // MAINWINDOW_H
